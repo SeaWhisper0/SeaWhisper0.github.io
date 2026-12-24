@@ -144,6 +144,8 @@ html.dark-mode #bg-canvas {
 
 @media (prefers-reduced-motion: reduce) {
     body::after { animation: none; }
+    /* Stop the rising-bubbles canvas (its script also bails out early). */
+    #bg-canvas { display: none; }
 }
 
 /* ============================================

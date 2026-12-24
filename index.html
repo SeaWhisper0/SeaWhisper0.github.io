@@ -139,6 +139,10 @@
     // Rising bubbles background
     (function() {
         const canvas = document.getElementById('bg-canvas');
+        // Respect reduced-motion: skip the animation entirely (the canvas is
+        // also hidden via CSS, so nothing renders and no rAF loop runs).
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
         const ctx = canvas.getContext('2d');
         let particles = [];
 
