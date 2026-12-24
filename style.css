@@ -716,6 +716,23 @@ html.dark-mode .tag-badge:hover {
     top: var(--spacing-lg);
     max-height: calc(100vh - 4rem);
     overflow-y: auto;
+    /* Slim, track-less scrollbar so a long TOC doesn't render a thick grey
+       band next to the border and look like an oversized divider. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+.post-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.post-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.post-sidebar::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: var(--radius-sm);
 }
 
 /* When there's no TOC, shrink the column to the button so it doesn't waste space */
