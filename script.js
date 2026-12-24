@@ -684,6 +684,7 @@ const Helpers = {
 // ============================================
 const TOC = {
     observer: null,
+    activeId: null,
 
     build() {
         if (!DOM.tocSidebar) return;
@@ -739,7 +740,13 @@ const TOC = {
                 if (!active) return;
                 Object.values(links).forEach(l => l.classList.remove('active'));
                 active.classList.add('active');
-                this.revealInSidebar(active);
+                // Only auto-scroll the TOC when the active section actually
+                // changes (i.e. the reader moved), so manually browsing the TOC
+                // isn't yanked back on every stray scroll event.
+                if (this.activeId !== entry.target.id) {
+                    this.activeId = entry.target.id;
+                    this.revealInSidebar(active);
+                }
             });
         }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
 
@@ -768,6 +775,7 @@ const TOC = {
             this.observer.disconnect();
             this.observer = null;
         }
+        this.activeId = null;
         if (DOM.tocSidebar) {
             DOM.tocSidebar.innerHTML = '';
             DOM.tocSidebar.classList.remove('has-toc');

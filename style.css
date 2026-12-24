@@ -716,6 +716,9 @@ html.dark-mode .tag-badge:hover {
     top: var(--spacing-lg);
     max-height: calc(100vh - 4rem);
     overflow-y: auto;
+    /* Scrolling the TOC to its end must not chain into the page scroll, which
+       would move the article, flip the active section and yank the TOC back. */
+    overscroll-behavior: contain;
     /* Slim, track-less scrollbar so a long TOC doesn't render a thick grey
        band next to the border and look like an oversized divider. */
     scrollbar-width: thin;
