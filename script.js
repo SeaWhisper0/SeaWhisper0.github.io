@@ -739,10 +739,28 @@ const TOC = {
                 if (!active) return;
                 Object.values(links).forEach(l => l.classList.remove('active'));
                 active.classList.add('active');
+                this.revealInSidebar(active);
             });
         }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
 
         headings.forEach(h => this.observer.observe(h));
+    },
+
+    // Keep the active TOC entry visible inside the sidebar's own scroll area as
+    // the reader moves through a long article, so the TOC follows the reading
+    // position instead of forcing a manual scroll. Only the sidebar scrolls —
+    // the page scroll is never touched.
+    revealInSidebar(link) {
+        const sidebar = link.closest('.post-sidebar');
+        if (!sidebar) return;
+        const lr = link.getBoundingClientRect();
+        const sr = sidebar.getBoundingClientRect();
+        const pad = 12;
+        if (lr.top < sr.top + pad) {
+            sidebar.scrollTop -= (sr.top + pad) - lr.top;
+        } else if (lr.bottom > sr.bottom - pad) {
+            sidebar.scrollTop += lr.bottom - (sr.bottom - pad);
+        }
     },
 
     clear() {
